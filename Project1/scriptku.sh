@@ -4,7 +4,7 @@ sudo apt install nodejs npm -y
 cd /home/admin
 sudo mkdir myapp
 cd myapp
-git clone https://github.com/reosavero/UTS-Cloud.git
+git clone https://github.com/ajisultan009/UTS-Cloud.git
 cd UTS-Cloud
 sudo npm init -y
 sudo npm install express

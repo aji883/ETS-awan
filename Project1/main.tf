@@ -2,57 +2,57 @@ provider "aws" {
   region = "us-west-2"
 }
 
-resource "aws_vpc" "vpc_Reo_Savero" {
+resource "aws_vpc" "vpc_Aji_Sultan_009" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_hostnames = true
   enable_dns_support   = true
 
   tags = {
-    Name = "VPC_Reo_Savero"
+    Name = "VPC_Aji_Sultan_009"
   }
 }
 
-resource "aws_subnet" "public_subnet_Reo_Savero" {
-  vpc_id                  = aws_vpc.vpc_Reo_Savero.id
+resource "aws_subnet" "public_subnet_Aji_Sultan_009" {
+  vpc_id                  = aws_vpc.vpc_Aji_Sultan_009.id
   cidr_block              = "10.0.0.0/24"
   availability_zone       = "us-west-2a"
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "Public_Subnet_Reo_Savero"
+    Name = "Public_Subnet_Aji_Sultan_009"
   }
 }
 
-resource "aws_internet_gateway" "igw_Reo_Savero" {
-  vpc_id = aws_vpc.vpc_Reo_Savero.id
+resource "aws_internet_gateway" "igw_Aji_Sultan_009" {
+  vpc_id = aws_vpc.vpc_Aji_Sultan_009.id
 
   tags = {
-    Name = "IGW_Reo_Savero"
+    Name = "IGW_Aji_Sultan_009"
   }
 }
 
-resource "aws_route_table" "router_Reo_Savero" {
-  vpc_id = aws_vpc.vpc_Reo_Savero.id
+resource "aws_route_table" "router_Aji_Sultan_009" {
+  vpc_id = aws_vpc.vpc_Aji_Sultan_009.id
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.igw_Reo_Savero.id
+    gateway_id = aws_internet_gateway.igw_Aji_Sultan_009.id
   }
 
   tags = {
-    Name = "Router_Reo_Savero"
+    Name = "Router_Aji_Sultan_009"
   }
 }
 
-resource "aws_route_table_association" "rta_Reo_Savero" {
-  subnet_id      = aws_subnet.public_subnet_Reo_Savero.id
-  route_table_id = aws_route_table.router_Reo_Savero.id
+resource "aws_route_table_association" "rta_Aji_Sultan_009" {
+  subnet_id      = aws_subnet.public_subnet_Aji_Sultan_009.id
+  route_table_id = aws_route_table.router_Aji_Sultan_009.id
 }
 
-resource "aws_security_group" "sg_Reo_Savero" {
-  name        = "sg_Reo_Savero"
+resource "aws_security_group" "sg_Aji_Sultan_009" {
+  name        = "sg_Aji_Sultan_009"
   description = "Allow limited inbound external traffic"
-  vpc_id      = aws_vpc.vpc_Reo_Savero.id
+  vpc_id      = aws_vpc.vpc_Aji_Sultan_009.id
 
   ingress {
     protocol    = "tcp"
@@ -76,7 +76,7 @@ resource "aws_security_group" "sg_Reo_Savero" {
   }
 
   tags = {
-    Name = "Security_Group_Reo_Savero"
+    Name = "Security_Group_Aji_Sultan_009"
   }
 }
 
@@ -85,29 +85,29 @@ resource "tls_private_key" "rsa" {
   rsa_bits  = 4096
 }
 
-resource "local_file" "private_key_Reo_Savero" {
-  filename = "keyPair_Reo_Savero.pem"
+resource "local_file" "private_key_Aji_Sultan_009" {
+  filename = "keyPair_Aji_Sultan_009.pem"
   content  = tls_private_key.rsa.private_key_pem
 }
 
-resource "aws_key_pair" "key_pair_Reo_Savero" {
-  key_name   = "keyPair_Reo_Savero"
+resource "aws_key_pair" "key_pair_Aji_Sultan_009" {
+  key_name   = "keyPair_Aji_Sultan_009"
   public_key = tls_private_key.rsa.public_key_openssh
 }
 
-resource "aws_instance" "ec2_Reo_Savero" {
+resource "aws_instance" "ec2_Aji_Sultan_009" {
   ami                    = "ami-0b75f821522bcff85"
   instance_type          = "t3.micro" 
-  key_name               = aws_key_pair.key_pair_Reo_Savero.key_name
-  subnet_id              = aws_subnet.public_subnet_Reo_Savero.id
-  vpc_security_group_ids = [aws_security_group.sg_Reo_Savero.id]
+  key_name               = aws_key_pair.key_pair_Aji_Sultan_009.key_name
+  subnet_id              = aws_subnet.public_subnet_Aji_Sultan_009.id
+  vpc_security_group_ids = [aws_security_group.sg_Aji_Sultan_009.id]
   user_data              = file("scriptku.sh")
 
   tags = {
-    Name = "EC2_Instance_Reo_Savero"
+    Name = "EC2_Instance_Aji_Sultan_009"
   }
 }
 
 output "ec2_public_ip" {
-  value = aws_instance.ec2_Reo_Savero.public_ip
+  value = aws_instance.ec2_Aji_Sultan_009.public_ip
 }
