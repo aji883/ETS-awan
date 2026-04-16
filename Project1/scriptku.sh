@@ -4,8 +4,8 @@ sudo apt install nodejs npm -y
 cd /home/admin
 sudo mkdir myapp
 cd myapp
-git clone https://github.com/ajisultan009/UTS-Cloud.git
-cd UTS-Cloud
+git clone https://github.com/aji883/ETS-awan.git
+cd ETS-awan/expresbasic
 sudo npm init -y
 sudo npm install express
 sudo npm install pm2 -g
